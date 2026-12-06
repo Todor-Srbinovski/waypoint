@@ -1,0 +1,29 @@
+flowchart LR
+    subgraph IN["Intake"]
+        T(["Traveler asks<br/>in chat"])
+        Q["Questionnaire<br/>(planned)"]:::planned
+    end
+    C["Coordinator<br/>routes tasks,<br/>8 AM rundown"]
+    subgraph TEAM["Specialist bots"]
+        TP["Trip Planner<br/>route and pacing"]
+        SS["Stay Scout<br/>live hotel rates"]
+        FS["3 Fare Scouts<br/>parallel flight search"]
+        AA["Activities agent<br/>(planned)"]:::planned
+    end
+    S[("STATE.md<br/>shared state")]
+    G[("Local git<br/>undo history")]
+    O["Options with<br/>direct links"]
+    P["2 to 3 full plans<br/>(planned)"]:::planned
+    B(["Traveler books<br/>and pays"])
+
+    T --> C
+    Q -.-> C
+    C --> TEAM
+    TEAM <-->|read first,<br/>overwrite in place| S
+    S --- G
+    TEAM --> O
+    TEAM -.-> P
+    O --> B
+    P -.-> B
+
+    classDef planned stroke-dasharray: 6 4,fill:#f6f6f6,color:#666,stroke:#999;

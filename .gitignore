@@ -1,0 +1,6 @@
+# Keep your own trip state out of this repo.
+STATE.md
+
+.DS_Store
+*.zip
+node_modules/
